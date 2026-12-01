@@ -47,11 +47,11 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Soenneker.Asyncs.Initializers" Version="11.0.146" />
+        <PackageReference Include="Soenneker.Asyncs.Initializers" Version="11.0.147" />
         <PackageReference Include="Soenneker.Blazor.Extensions.EventCallback" Version="11.0.478" />
-        <PackageReference Include="Soenneker.Blazor.Utils.ResourceLoader" Version="11.0.1868" />
-        <PackageReference Include="Soenneker.Utils.Json" Version="11.0.2802" />
-        <PackageReference Include="Soenneker.Lepton.Suite" Version="11.0.153" />
+        <PackageReference Include="Soenneker.Blazor.Utils.ResourceLoader" Version="11.0.1871" />
+        <PackageReference Include="Soenneker.Utils.Json" Version="11.0.2805" />
+        <PackageReference Include="Soenneker.Lepton.Suite" Version="11.0.155" />
     </ItemGroup>
     <ItemGroup>
         <PackageReference Include="Soenneker.Blazor.Extensions.IJSObjectReferences" Version="11.0.11" />
