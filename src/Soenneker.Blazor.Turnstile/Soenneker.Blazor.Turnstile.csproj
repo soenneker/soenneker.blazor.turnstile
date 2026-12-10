@@ -51,12 +51,12 @@
         <PackageReference Include="Soenneker.Blazor.Extensions.EventCallback" Version="11.0.481" />
         <PackageReference Include="Soenneker.Blazor.Utils.ResourceLoader" Version="11.0.1919" />
         <PackageReference Include="Soenneker.Utils.Json" Version="11.0.2833" />
-        <PackageReference Include="Soenneker.Lepton.Suite" Version="11.0.170" />
+        <PackageReference Include="Soenneker.Lepton.Suite" Version="11.0.171" />
     </ItemGroup>
     <ItemGroup>
         <PackageReference Include="Soenneker.Blazor.Extensions.IJSObjectReferences" Version="11.0.15" />
     </ItemGroup>
     <ItemGroup>
-        <PackageReference Include="Soenneker.Gen.Web.Minifier" Version="11.0.129" PrivateAssets="all" />
+        <PackageReference Include="Soenneker.Gen.Web.Minifier" Version="11.0.130" PrivateAssets="all" />
     </ItemGroup>
 </Project>
