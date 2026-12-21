@@ -24,6 +24,19 @@ namespace Soenneker.Blazor.Turnstile;
 [JsonSerializable(typeof(object[]))]
 internal partial class LibraryJsonContext : JsonSerializerContext
 {
+    // The metadata context needs a visible converter declaration before enum source generation.
+    internal static T ReadEnum<T>(ref Utf8JsonReader reader, Type type, JsonSerializerOptions options, JsonConverter<T> converter, string error)
+    {
+        try
+        {
+            return converter.Read(ref reader, type, options)!;
+        }
+        catch (JsonException)
+        {
+            throw new JsonException(error);
+        }
+    }
+
     internal static JsonTypeInfo<T> Get<T>() =>
         (JsonTypeInfo<T>)(Default.GetTypeInfo(typeof(T)) ?? throw new NotSupportedException($"No generated JSON metadata for {typeof(T)}."));
 
@@ -43,8 +56,10 @@ internal partial class LibraryJsonContext : JsonSerializerContext
 
 internal sealed class TurnstileAppearanceMetadataConverter : JsonConverter<Soenneker.Blazor.Turnstile.Enums.TurnstileAppearance>
 {
+    private static readonly Soenneker.Blazor.Turnstile.Enums.TurnstileAppearanceJsonConverter _converter = new();
+
     public override Soenneker.Blazor.Turnstile.Enums.TurnstileAppearance Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) =>
-        reader.TokenType == JsonTokenType.String && Soenneker.Blazor.Turnstile.Enums.TurnstileAppearance.TryFromValue(reader.GetString(), out var value) ? value : throw new JsonException("Unknown TurnstileAppearance value.");
+        LibraryJsonContext.ReadEnum(ref reader, typeToConvert, options, _converter, "Unknown TurnstileAppearance value.");
 
     public override void Write(Utf8JsonWriter writer, Soenneker.Blazor.Turnstile.Enums.TurnstileAppearance value, JsonSerializerOptions options) =>
         writer.WriteStringValue(value.Value);
@@ -52,8 +67,10 @@ internal sealed class TurnstileAppearanceMetadataConverter : JsonConverter<Soenn
 
 internal sealed class TurnstileExecutionMetadataConverter : JsonConverter<Soenneker.Blazor.Turnstile.Enums.TurnstileExecution>
 {
+    private static readonly Soenneker.Blazor.Turnstile.Enums.TurnstileExecutionJsonConverter _converter = new();
+
     public override Soenneker.Blazor.Turnstile.Enums.TurnstileExecution Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) =>
-        reader.TokenType == JsonTokenType.String && Soenneker.Blazor.Turnstile.Enums.TurnstileExecution.TryFromValue(reader.GetString(), out var value) ? value : throw new JsonException("Unknown TurnstileExecution value.");
+        LibraryJsonContext.ReadEnum(ref reader, typeToConvert, options, _converter, "Unknown TurnstileExecution value.");
 
     public override void Write(Utf8JsonWriter writer, Soenneker.Blazor.Turnstile.Enums.TurnstileExecution value, JsonSerializerOptions options) =>
         writer.WriteStringValue(value.Value);
@@ -61,8 +78,10 @@ internal sealed class TurnstileExecutionMetadataConverter : JsonConverter<Soenne
 
 internal sealed class TurnstileRefreshExpiredMetadataConverter : JsonConverter<Soenneker.Blazor.Turnstile.Enums.TurnstileRefreshExpired>
 {
+    private static readonly Soenneker.Blazor.Turnstile.Enums.TurnstileRefreshExpiredJsonConverter _converter = new();
+
     public override Soenneker.Blazor.Turnstile.Enums.TurnstileRefreshExpired Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) =>
-        reader.TokenType == JsonTokenType.String && Soenneker.Blazor.Turnstile.Enums.TurnstileRefreshExpired.TryFromValue(reader.GetString(), out var value) ? value : throw new JsonException("Unknown TurnstileRefreshExpired value.");
+        LibraryJsonContext.ReadEnum(ref reader, typeToConvert, options, _converter, "Unknown TurnstileRefreshExpired value.");
 
     public override void Write(Utf8JsonWriter writer, Soenneker.Blazor.Turnstile.Enums.TurnstileRefreshExpired value, JsonSerializerOptions options) =>
         writer.WriteStringValue(value.Value);
@@ -70,8 +89,10 @@ internal sealed class TurnstileRefreshExpiredMetadataConverter : JsonConverter<S
 
 internal sealed class TurnstileRetryMetadataConverter : JsonConverter<Soenneker.Blazor.Turnstile.Enums.TurnstileRetry>
 {
+    private static readonly Soenneker.Blazor.Turnstile.Enums.TurnstileRetryJsonConverter _converter = new();
+
     public override Soenneker.Blazor.Turnstile.Enums.TurnstileRetry Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) =>
-        reader.TokenType == JsonTokenType.String && Soenneker.Blazor.Turnstile.Enums.TurnstileRetry.TryFromValue(reader.GetString(), out var value) ? value : throw new JsonException("Unknown TurnstileRetry value.");
+        LibraryJsonContext.ReadEnum(ref reader, typeToConvert, options, _converter, "Unknown TurnstileRetry value.");
 
     public override void Write(Utf8JsonWriter writer, Soenneker.Blazor.Turnstile.Enums.TurnstileRetry value, JsonSerializerOptions options) =>
         writer.WriteStringValue(value.Value);
@@ -79,8 +100,10 @@ internal sealed class TurnstileRetryMetadataConverter : JsonConverter<Soenneker.
 
 internal sealed class TurnstileSizeMetadataConverter : JsonConverter<Soenneker.Blazor.Turnstile.Enums.TurnstileSize>
 {
+    private static readonly Soenneker.Blazor.Turnstile.Enums.TurnstileSizeJsonConverter _converter = new();
+
     public override Soenneker.Blazor.Turnstile.Enums.TurnstileSize Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) =>
-        reader.TokenType == JsonTokenType.String && Soenneker.Blazor.Turnstile.Enums.TurnstileSize.TryFromValue(reader.GetString(), out var value) ? value : throw new JsonException("Unknown TurnstileSize value.");
+        LibraryJsonContext.ReadEnum(ref reader, typeToConvert, options, _converter, "Unknown TurnstileSize value.");
 
     public override void Write(Utf8JsonWriter writer, Soenneker.Blazor.Turnstile.Enums.TurnstileSize value, JsonSerializerOptions options) =>
         writer.WriteStringValue(value.Value);
@@ -88,8 +111,10 @@ internal sealed class TurnstileSizeMetadataConverter : JsonConverter<Soenneker.B
 
 internal sealed class TurnstileThemeMetadataConverter : JsonConverter<Soenneker.Blazor.Turnstile.Enums.TurnstileTheme>
 {
+    private static readonly Soenneker.Blazor.Turnstile.Enums.TurnstileThemeJsonConverter _converter = new();
+
     public override Soenneker.Blazor.Turnstile.Enums.TurnstileTheme Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) =>
-        reader.TokenType == JsonTokenType.String && Soenneker.Blazor.Turnstile.Enums.TurnstileTheme.TryFromValue(reader.GetString(), out var value) ? value : throw new JsonException("Unknown TurnstileTheme value.");
+        LibraryJsonContext.ReadEnum(ref reader, typeToConvert, options, _converter, "Unknown TurnstileTheme value.");
 
     public override void Write(Utf8JsonWriter writer, Soenneker.Blazor.Turnstile.Enums.TurnstileTheme value, JsonSerializerOptions options) =>
         writer.WriteStringValue(value.Value);

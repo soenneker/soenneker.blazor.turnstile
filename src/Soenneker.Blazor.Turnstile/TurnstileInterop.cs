@@ -18,6 +18,23 @@ public sealed class TurnstileInterop : ITurnstileInterop
 {
 
 
+    private static readonly string?[] _callbackSettings = new string?[8];
+
+    private static string SerializeCallbacks(InternalTurnstileOptions options)
+    {
+        if (options?.CallbackEventEnabled is not bool callback || options.OnErrorEventEnabled is not bool error ||
+            options.OnExpiredEventEnabled is not bool expired)
+            return JsonUtil.Serialize(options, LibraryJsonContext.Default.InternalTurnstileOptions)!;
+
+        int index = (callback ? 1 : 0) | (error ? 2 : 0) | (expired ? 4 : 0);
+        return _callbackSettings[index] ??= JsonUtil.Serialize(new InternalTurnstileOptions
+        {
+            CallbackEventEnabled = callback,
+            OnErrorEventEnabled = error,
+            OnExpiredEventEnabled = expired
+        }, LibraryJsonContext.Default.InternalTurnstileOptions)!;
+    }
+
     private readonly IResourceLoader _resourceLoader;
     private readonly IModuleImportUtil _moduleImportUtil;
 
@@ -59,7 +76,7 @@ public sealed class TurnstileInterop : ITurnstileInterop
             await _scriptInitializer.Init(linked);
 
             string optionsJson = JsonUtil.Serialize(options, LibraryJsonContext.Default.TurnstileOptions)!;
-            string internalOptionsJson = JsonUtil.Serialize(internalOptions, LibraryJsonContext.Default.InternalTurnstileOptions)!;
+            string internalOptionsJson = SerializeCallbacks(internalOptions);
 
             IJSObjectReference module = await _moduleImportUtil.GetContentModuleReference(_wrapperModulePath, linked);
             return await module.InvokeWithContextAsync<string>("create", linked, elementId, optionsJson, internalOptionsJson, dotnetObj);
